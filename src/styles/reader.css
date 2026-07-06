@@ -1,0 +1,17 @@
+.reader-page { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+.reader-toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: color-mix(in srgb, currentColor 6%, transparent); backdrop-filter: blur(10px); }
+.reader-toolbar nav { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.reader-title { display: grid; min-width: 0; }
+.reader-title strong { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-shell { position: relative; min-height: 0; display: grid; grid-template-columns: 1fr; }
+.reader-content { width: 100%; height: calc(100vh - 82px); overflow: hidden; writing-mode: vertical-rl; text-orientation: mixed; line-height: 1.9; letter-spacing: 0.05em; }
+.tap-zone { position: absolute; top: 0; bottom: 0; z-index: 2; width: 22%; opacity: 0; border-radius: 0; }
+.tap-zone.right { right: 0; }
+.tap-zone.left { left: 0; }
+.theme-white { background: #ffffff; color: #111111; }
+.theme-sepia { background: #f6f0df; color: #222222; }
+.theme-dark { background: #111111; color: #eeeeee; }
+.theme-gray { background: #2b2b2b; color: #eeeeee; }
+.theme-dark .reader-toolbar, .theme-gray .reader-toolbar { background: #0008; }
+.theme-dark button, .theme-gray button { background: #eeeeee; color: #111111; }
+@media (max-width: 720px) { .reader-toolbar { align-items: flex-start; flex-direction: column; } .reader-toolbar nav { margin-left: 0; } .reader-content { height: calc(100vh - 160px); } }
