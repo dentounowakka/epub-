@@ -1,0 +1,3 @@
+import { TocItem } from '../types/book';
+const TocRows = ({ items, onSelect }: { items: TocItem[]; onSelect: (href: string) => void }) => <>{items.map((item) => <li key={item.id}><button onClick={() => onSelect(item.href)}>{item.label}</button>{!!item.subitems?.length && <ul><TocRows items={item.subitems} onSelect={onSelect} /></ul>}</li>)}</>;
+export const TocPanel = ({ open, items, onClose, onSelect }: { open: boolean; items: TocItem[]; onClose: () => void; onSelect: (href: string) => void }) => open ? <aside className="side-panel"><div className="panel-header"><h2>目次</h2><button onClick={onClose}>閉じる</button></div><ul className="toc-list"><TocRows items={items} onSelect={onSelect} /></ul></aside> : null;
